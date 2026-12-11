@@ -1,13 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <body>
     <div data-widget-name="menu">Elige el género</div>
 
     <script>
-      /*****
-     Escribe el código para obtener el atributo data-widget-name del documento y leer su valor.
-     ****/
-      /* Tu código */
+      /**
+       * 7. Archivos de partida: carpeta ejercicio-07 (index.html).
+       * Escribe el código para seleccionar el elemento que tiene el atributo
+       * data-widget-name y mostrar en la consola el valor de ese atributo.
+       * Hazlo de dos formas: con getAttribute() y con dataset.
+       * <div data-widget-name="menu">Elige el género</div>
+       */
+      const el = document.querySelector("[data-widget-name]");
+
+      // Forma 1: getAttribute
+      console.log(el.getAttribute("data-widget-name")); // "menu"
+
+      // Forma 2: dataset
+      console.log(el.dataset.widgetName); // "menu"
     </script>
   </body>
 </html>

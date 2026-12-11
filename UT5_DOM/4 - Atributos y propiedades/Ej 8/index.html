@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -20,15 +20,23 @@
     </ul>
 
     <script>
-      /***********
-    Haz que los enlaces externos se vean de color naranja añadiéndoles la clase "externo"
-    (definida en el CSS). No cambies la propiedad style.
+      /**
+       * 8. Archivos de partida: carpeta ejercicio-08 (index.html).
+       * Escribe el código para que los enlaces externos se vean de color naranja.
+       * Un enlace es externo si:
+       * •	su href contiene ://,
+       * •	pero no empieza por http://internal.com.
+       * No cambies los estilos desde JavaScript: añade a esos enlaces la clase externo,
+       * que ya está definida en el CSS de la página.
+       */
+      const enlaces = document.querySelectorAll("a");
 
-    Un link es externo si:
-      * Su href tiene ://
-      * Pero no comienza con http://internal.com.
-    *************/
-      // ...Tu código...
+      for (const a of enlaces) {
+        const href = a.getAttribute("href");
+        if (href && href.includes("://") && !href.startsWith("http://internal.com")) {
+          a.classList.add("externo");
+        }
+      }
     </script>
   </body>
 </html>

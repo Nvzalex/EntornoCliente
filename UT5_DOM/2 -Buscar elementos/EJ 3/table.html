@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -21,17 +21,9 @@
           <tr>
             <td>Edad:</td>
             <td id="age-list">
-              <label>
-                <input type="radio" name="age" value="young" />menor de
-                18</label
-              >
-              <label>
-                <input type="radio" name="age" value="mature" />18-50</label
-              >
-              <label>
-                <input type="radio" name="age" value="senior" />mayor de
-                50</label
-              >
+              <label> <input type="radio" name="age" value="young" />menor de 18</label>
+              <label> <input type="radio" name="age" value="mature" />18-50</label>
+              <label> <input type="radio" name="age" value="senior" />mayor de 50</label>
             </td>
           </tr>
 
@@ -49,15 +41,49 @@
       <input type="submit" value="Search!" />
     </form>
     <script>
-      /****
-      ¿Cómo encontrar?…
-          * La tabla con id="age-table".
-          * Todos los elementos labeldentro de la tabla (debería haber 3).
-          * El primer td en la tabla (con la palabra "Edad").
-          * El form con name="search".
-          * El primer input en ese formulario.
-          * El último input en ese formulario.
-      ***/
+      //PARTE A
+      // 1. La tabla con id="age-table"
+      const table = document.getElementById("age-table");
+      // o: document.querySelector("#age-table")
+
+      // 2. Todos los elementos label dentro de la tabla (hay 3)
+      const labels = table.getElementsByTagName("label");
+      // o: table.querySelectorAll("label")
+
+      // 3. El primer td de la tabla (con la palabra "Edad")
+      const firstTd = table.getElementsByTagName("td")[0];
+      // o: table.querySelector("td")
+
+      // 4. El form con name="search"
+      const form = document.getElementsByName("search")[0];
+      // o: document.querySelector('form[name="search"]')
+
+      // 5. El primer input de ese formulario
+      const firstInput = form.querySelector("input");
+      // o: form.elements[0]
+      // o: form.getElementsByTagName("input")[0]
+
+      // 6. El último input de ese formulario
+      const inputs = form.querySelectorAll("input");
+      const lastInput = inputs[inputs.length - 1];
+      // o: form.elements[form.elements.length - 1]
+
+      //PARTE B
+      document.querySelector("p.destacado");
+      document.getElementsByClassName("destacado")[0]; // (asumiendo que es el primero)
+      // Otras válidas:
+      document.querySelectorAll("p.destacado")[0];
+
+      //PARTE C
+      /**
+      * a) x.outerHTML          →  <h1 id="id1" class="c2">Título</h1>
+      b) z[0].innerHTML       →  Coche
+      c) y                    →  null
+      d) v                    →  NodeList []   (vacía)
+      e) t[0].innerHTML       →  Coche
+      f) x.innerHTML          →  Título
+      g) w.length             →  0
+      */
     </script>
   </body>
 </html>
