@@ -154,6 +154,31 @@
           ubicacion: "Oficina J",
         },
       ];
+      function tabla(equipos) {
+        const table = document.createElement("table");
+        table.border = "1";
+
+        const trHead = document.createElement("tr");
+        for (const clave of Object.keys(equipos[0])) {
+          const th = document.createElement("th");
+          th.textContent = clave;
+          trHead.appendChild(th);
+        }
+        table.appendChild(trHead);
+
+        for (const equipo of equipos) {
+          const tr = document.createElement("tr");
+          for (const valor of Object.values(equipo)) {
+            const td = document.createElement("td");
+            td.textContent = valor instanceof Date ? valor.toLocaleDateString("es-ES") : valor;
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+        document.body.appendChild(table);
+      }
+
+      tabla(equiposInformaticos);
     </script>
   </body>
 </html>
