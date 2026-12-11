@@ -37,7 +37,6 @@ for (const a of enlaces) {
     enlacesPrueba++;
   }
 }
-// (más robusto)
 enlacesPrueba = Array.from(enlaces).filter((a) => a.getAttribute("href") === "http://prueba").length;
 
 // 7. Enlaces del primer párrafo
