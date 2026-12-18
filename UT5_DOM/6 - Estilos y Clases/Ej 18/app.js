@@ -6,5 +6,23 @@
      usando classList.toggle(clase, condicion).
   c) Muestra en el párrafo #resumen cuántos productos son caros.
 */
+const filas = document.querySelectorAll("tbody tr");
+const resumen = document.getElementById("resumen");
 
-// Tu código
+let caros = 0;
+
+filas.forEach((fila) => {
+  const celdas = fila.querySelectorAll("td");
+  const precio = Number(celdas[1].textContent);
+  const stock = Number(celdas[2].textContent);
+
+  fila.classList.toggle("caro", precio > 100);
+
+  fila.classList.toggle("agotado", stock === 0);
+
+  if (precio > 100) {
+    caros++;
+  }
+});
+
+resumen.textContent = `Productos caros: ${caros}`;
