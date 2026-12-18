@@ -17,7 +17,6 @@ filas.forEach((fila) => {
   const stock = Number(celdas[2].textContent);
 
   fila.classList.toggle("caro", precio > 100);
-
   fila.classList.toggle("agotado", stock === 0);
 
   if (precio > 100) {

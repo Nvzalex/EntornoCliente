@@ -54,23 +54,18 @@
         },
       };
 
+      const ul = document.createElement("ul");
+
       function createTree(container, data) {
         if (!data || Object.keys(data).length === 0) return;
-
-        const ul = document.createElement("ul");
-
         for (const key in data) {
           const li = document.createElement("li");
           li.textContent = key;
-
-          // Si tiene hijos, crea el subárbol dentro del <li>
           if (Object.keys(data[key]).length > 0) {
             createTree(li, data[key]);
           }
-
           ul.appendChild(li);
         }
-
         container.appendChild(ul);
       }
 
