@@ -1,15 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+    <meta charset="utf-8" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-</head>
+  <body>
+    <div id="tree"></div>
 
-<body>
-
-  <div id="tree"></div>
-
-  <!-- El resultado debe ser:
+    <!-- El resultado debe ser:
 <div id="tree">
 <ul>
   <li>Fish
@@ -38,31 +36,40 @@
 </div>
 -->
 
-  <script>
-    let data = {
-      "Fish": {
-        "trout": {},
-        "salmon": {}
-      },
-
-      "Tree": {
-        "Huge": {
-          "sequoia": {},
-          "oak": {}
+    <script>
+      let data = {
+        Fish: {
+          trout: {},
+          salmon: {},
         },
-        "Flowering": {
-          "apple tree": {},
-          "magnolia": {}
+        Tree: {
+          Huge: {
+            sequoia: {},
+            oak: {},
+          },
+          Flowering: {
+            "apple tree": {},
+            magnolia: {},
+          },
+        },
+      };
+
+      const ul = document.createElement("ul");
+
+      function createTree(container, data) {
+        if (!data || Object.keys(data).length === 0) return;
+        for (const key in data) {
+          const li = document.createElement("li");
+          li.textContent = key;
+          if (Object.keys(data[key]).length > 0) {
+            createTree(li, data[key]);
+          }
+          ul.appendChild(li);
         }
+        container.appendChild(ul);
       }
-    };
 
-    function createTree(container, data) {
-      /* tu código */
-    }
-
-    createTree(document.getElementById('tree'), data);
-  </script>
-
-</body>
+      createTree(document.getElementById("tree"), data);
+    </script>
+  </body>
 </html>

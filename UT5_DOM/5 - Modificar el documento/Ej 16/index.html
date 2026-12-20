@@ -1,27 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <table id="table">
-<thead>
-  <tr>
-    <th>Name</th><th>Surname</th><th>Age</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td>John</td><td>Smith</td><td>10</td>
-  </tr>
-  <tr>
-    <td>Pete</td><td>Brown</td><td>15</td>
-  </tr>
-  <tr>
-    <td>Ann</td><td>Lee</td><td>5</td>
-  </tr>
-  <tr>
-    <td>...</td><td>...</td><td>...</td>
-  </tr>
-</tbody>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Surname</th>
+      <th>Age</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>John</td>
+      <td>Smith</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Pete</td>
+      <td>Brown</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Ann</td>
+      <td>Lee</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+  </tbody>
 </table>
 
 <script>
-  // ... tu código ...
+  /**
+   * 16.Archivos de partida: carpeta ejercicio-16 (index.html).
+   * Escribe el código para ordenar las filas de la tabla por la columna "Name".
+   * Utiliza las propiedades de las tablas (tBodies, rows, cells).
+   */
+  const table = document.getElementById("table");
+  const tbody = table.tBodies[0];
+
+  const rows = Array.from(tbody.rows);
+
+  rows.sort((a, b) => {
+    const nameA = a.cells[0].textContent.trim().toLowerCase();
+    const nameB = b.cells[0].textContent.trim().toLowerCase();
+    return nameA.localeCompare(nameB);
+  });
+
+  rows.forEach((row) => tbody.appendChild(row));
 </script>

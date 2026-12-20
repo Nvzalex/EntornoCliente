@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <script src="script.js"></script>
   </head>
-  <body></body>
+  <body>
+    <ul id="lista"></ul>
+
+    <script>
+      const ul = document.getElementById("lista");
+
+      while (true) {
+        const texto = prompt("Introduce el contenido del elemento de la lista (cancelar o vacío para terminar):");
+
+        if (texto === null || texto.trim() === "") break;
+
+        const li = document.createElement("li");
+        li.textContent = texto; // textContent → se muestra como texto, no se interpreta HTML
+        ul.append(li);
+      }
+    </script>
+  </body>
 </html>
